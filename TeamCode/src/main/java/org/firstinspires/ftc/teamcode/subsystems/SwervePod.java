@@ -23,7 +23,7 @@ public class SwervePod {
     //Motor PID
     private double ratio;
     private final double maxMotorVelocity = 2375;
-    private final double maxSteeringVelocity = 260;
+    public static double maxSteeringVelocity = 520;
     private final double deadband = 2;
     private double integralSum = 0.0;
     private double lastError = 0.0;

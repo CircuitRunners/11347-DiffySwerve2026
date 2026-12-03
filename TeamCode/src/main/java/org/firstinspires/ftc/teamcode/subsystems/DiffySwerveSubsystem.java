@@ -18,8 +18,8 @@ public class DiffySwerveSubsystem {
     private final SwervePod moduleA;
     private final SwervePod moduleB;
     public static double rotationScale = 0.35;
-    public static double encoderAOffset = 75;
-    public static double encoderBOffset = 143;
+    public static double encoderAOffset = 58;
+    public static double encoderBOffset = -33;
     public static double podDistance = 7.008;
     public static double podARatio = 1;
     public static double podBRatio = 1;
@@ -35,6 +35,7 @@ public class DiffySwerveSubsystem {
     public static double bSkS1 = 40.0;
     public static double bSkS2 = 25.0;
     public static double bSkS3 = 10.0;
+    public static double idleSpeed = 0.0;
 //    public static double MAX_LINEAR_SPEED = 1.0;   // inches/sec
 //    public static double MAX_ANGULAR_SPEED = 1.0;  // radians/sec
     private double leftAngle;
@@ -106,8 +107,8 @@ public class DiffySwerveSubsystem {
         double rightSpeed = Math.hypot(rightVx, rightVy);
 
         if (leftSpeed < 0.05 && rightSpeed < 0.05) {
-            moduleA.setTarget(leftAngle, 0);
-            moduleB.setTarget(rightAngle, 0);
+            moduleA.setTarget(leftAngle, idleSpeed);
+            moduleB.setTarget(rightAngle, idleSpeed);
             return;
         }
 
